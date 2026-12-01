@@ -1,3 +1,13 @@
+/* =========================
+   GLOBAL
+========================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     background: #111;
@@ -5,7 +15,14 @@ body {
     font-family: Arial, sans-serif;
 }
 
-/* NAVBAR */
+.content {
+    padding: 20px;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
 nav {
     background: #000;
     padding: 15px 25px;
@@ -14,13 +31,12 @@ nav {
     align-items: center;
     border-bottom: 2px solid #23e409;
     box-shadow: 0 0 20px rgba(0, 255, 76, 0.6);
-
 }
 
 nav .logo {
     font-size: 22px;
     font-weight: bold;
-    color:#23e409 ;
+    color: #23e409;
 }
 
 nav a {
@@ -35,41 +51,42 @@ nav a:hover {
     color: #e45909;
 }
 
-.content {
-    padding: 20px;
-}
+/* =========================
+   LOGIN
+========================= */
 
-/* Center the login card perfectly */
 .login-container {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh; /* full viewport height */
-    background: #111; /* optional backdrop */
+    min-height: 100vh;
+    padding: 20px;
 }
-
-/* Make the card bigger and more visually balanced */
 
 .login-card {
     background: #222;
-    padding: 60px;
     border-radius: 12px;
-    box-shadow: 0 0 30px rgba(0, 255, 76, 0.4), 0 0 40px rgba(255, 0, 0, 0.3);
-    width: 400px;
+    padding: 40px;
+    width: min(400px, 90%);
     text-align: center;
+    box-shadow:
+        0 0 30px rgba(0, 255, 76, 0.4),
+        0 0 40px rgba(255, 0, 0, 0.3);
 }
 
-
-/* Headline styling */
 .login-card h2 {
     margin-bottom: 25px;
     font-size: 28px;
     color: #8f00ff;
 }
 
-/* Input styling */
-.login-card input {
+.login-card input,
+.login-card button {
     width: 100%;
+    box-sizing: border-box;
+}
+
+.login-card input {
     padding: 12px;
     margin-bottom: 20px;
     border: none;
@@ -77,11 +94,9 @@ nav a:hover {
     font-size: 16px;
 }
 
-/* Button styling */
 .login-card button {
-    width: 100%;
     padding: 12px;
-    background: linear-gradient(135deg, #00ff4c, #ff0000); /* green to red */
+    background: linear-gradient(135deg, #00ff4c, #ff0000);
     color: #fff;
     border: none;
     border-radius: 6px;
@@ -95,33 +110,47 @@ nav a:hover {
     transform: scale(1.05);
 }
 
+/* =========================
+   FOG EFFECT
+========================= */
 
 @keyframes fogMove {
-  0% { background-position: 0 0; opacity: 0.6; }
-  50% { background-position: 100% 50%; opacity: 0.8; }
-  100% { background-position: 0 100%; opacity: 0.6; }
+    0% {
+        background-position: 0 0;
+        opacity: 0.6;
+    }
+
+    50% {
+        background-position: 100% 50%;
+        opacity: 0.8;
+    }
+
+    100% {
+        background-position: 0 100%;
+        opacity: 0.6;
+    }
 }
 
 .fog-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: url("../images/neon fog.png") repeat;
-  background-size: cover;
-  animation: fogMove 30s linear infinite;
-  opacity: 0.5;
-  pointer-events: none;
-  z-index: 1;
+    position: absolute;
+    inset: 0;
+    background: url("../images/neon fog.png") repeat;
+    background-size: cover;
+    animation: fogMove 30s linear infinite;
+    opacity: 0.5;
+    pointer-events: none;
+    z-index: 1;
 }
+
+/* =========================
+   PRODUCT DETAIL PAGE
+========================= */
 
 .product-detail {
     max-width: 900px;
     margin: 40px auto;
     padding: 20px;
     text-align: center;
-    color: #fff;
 }
 
 .product-image img {
@@ -152,7 +181,7 @@ nav a:hover {
 .detail-button {
     display: inline-block;
     padding: 12px 24px;
-    background-color: #ff0066;
+    background: #ff0066;
     color: #fff;
     text-decoration: none;
     border-radius: 6px;
@@ -161,11 +190,14 @@ nav a:hover {
 }
 
 .detail-button:hover {
-    background-color: #ff3385;
+    background: #ff3385;
     transform: translateY(-2px);
 }
 
-/* Featured Grid Section */
+/* =========================
+   FEATURED PRODUCTS
+========================= */
+
 .featured-grid-section {
     padding: 60px 20px;
     background: #0a0a0a;
@@ -180,31 +212,41 @@ nav a:hover {
     -webkit-text-fill-color: transparent;
 }
 
-/* Responsive Grid */
 .featured-grid {
     display: grid;
     gap: 25px;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    padding: 20px 0;
 }
 
-/* Individual Product Cards */
-.featured-card {
+/* =========================
+   SHARED CARD STYLES
+========================= */
+
+.featured-card,
+.product-card {
     background: #111;
     border-radius: 12px;
-    padding: 20px;
     text-align: center;
-    box-shadow: 0 0 20px rgba(0, 255, 76, 0.3);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-     display: block;
     text-decoration: none;
     color: inherit;
-    cursor: pointer;
+    box-shadow: 0 0 20px rgba(0, 255, 76, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.featured-card:hover {
+.featured-card:hover,
+.product-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 0 30px rgba(255, 0, 0, 0.4);
+}
+
+/* =========================
+   FEATURED CARD
+========================= */
+
+.featured-card {
+    padding: 20px;
+    display: block;
+    cursor: pointer;
 }
 
 .featured-card img {
@@ -212,7 +254,7 @@ nav a:hover {
     max-width: 180px;
     height: auto;
     border-radius: 10px;
-    margin: 0 auto 15px auto;
+    margin: 0 auto 15px;
     display: block;
 }
 
@@ -236,37 +278,96 @@ nav a:hover {
     font-weight: bold;
 }
 
+/* =========================
+   PRODUCT GRID
+========================= */
+
 .products-grid {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 20px;
     padding: 20px;
-    justify-content: center;
 }
 
 .product-card {
-    width: 250px;
+    max-width: 280px;
+    width: 100%;
     padding: 20px;
-    background: #111;
-    border-radius: 12px;
-    text-decoration: none;
-    color: inherit;
-    text-align: center;
     cursor: pointer;
-    box-shadow: 0 0 20px rgba(0, 255, 76, 0.3);
-    transition: transform .2s ease, box-shadow .2s ease;
-    height: 100%;
-    box-sizing: border-box;
-}
-
-.product-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 0 30px rgba(255, 0, 0, 0.4);
+    margin: 0 auto;
 }
 
 .product-card img {
     width: 100%;
-    border-radius: 10px;
     height: 300px;
     object-fit: cover;
+    border-radius: 10px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    nav {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+        padding: 15px;
+    }
+
+    nav .logo {
+        font-size: 28px;
+    }
+
+    nav a {
+        margin: 0 10px;
+        font-size: 15px;
+    }
+
+    .content,
+    .product-detail {
+        padding: 15px;
+    }
+
+    .login-card {
+        padding: 30px 20px;
+    }
+
+    .login-card h2 {
+        font-size: 24px;
+    }
+
+    .featured-title {
+        font-size: 28px;
+    }
+
+    .featured-card {
+        padding: 15px;
+    }
+
+    .featured-card h3 {
+        font-size: 18px;
+    }
+
+    .featured-card p {
+        font-size: 14px;
+    }
+
+    .product-info h1 {
+        font-size: 1.7rem;
+    }
+
+    .product-info .description {
+        font-size: 1rem;
+    }
+
+    .product-card {
+        max-width: 100%;
+    }
+
+    .product-card img {
+        height: 250px;
+    }
 }
